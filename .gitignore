@@ -1,0 +1,37 @@
+# Data folders
+data/
+datasets/
+raw/
+processed/
+interim/
+external/
+
+# Common data file types
+*.csv
+*.tsv
+*.xlsx
+*.xls
+*.parquet
+*.feather
+*.h5
+*.hdf5
+*.json
+*.jsonl
+*.pkl
+*.pickle
+*.npy
+*.npz
+
+# Compressed files
+*.zip
+*.tar
+*.gz
+*.7z
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
