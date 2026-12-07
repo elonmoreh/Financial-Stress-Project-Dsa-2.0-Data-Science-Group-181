@@ -1,37 +1,19 @@
-# Data folders
-data/
-datasets/
-raw/
-processed/
-interim/
-external/
-
-# Common data file types
+# Data — contains customer records
+Train.csv
+Test.csv
 *.csv
-*.tsv
-*.xlsx
-*.xls
-*.parquet
-*.feather
-*.h5
-*.hdf5
-*.json
-*.jsonl
-*.pkl
-*.pickle
-*.npy
-*.npz
+!data/data_dictionary.csv
 
-# Compressed files
-*.zip
-*.tar
-*.gz
-*.7z
-
-# Jupyter
-.ipynb_checkpoints/
-
-# Python
+# Environments
+.venv/
+venv/
 __pycache__/
 *.pyc
-*.pyo
+
+# Notebook artefacts
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# OS
+.DS_Store
+Thumbs.db
