@@ -1,0 +1,28 @@
+## Conclusions, limitations & recommendations
+
+### What we did
+- Cleaned and inspected the data (missing, duplicates, infinities, dtypes).
+- Explored the target and its relationship to profile, behaviour, and balance features.
+- Engineered six interpretable features summarising **balance level, balance trend, cash pressure, net P2P flow, and withdrawal size**.
+- Built three models (LR, RF, GB) inside a single leak-safe preprocessing pipeline.
+- Evaluated with five metrics plus ROC/AUC and tuned the decision threshold for F1.
+
+### Key findings 
+- **Class balance** — see the target distribution chart. If stress is a minority, accuracy is misleading and recall/AUC matter more.
+- **Segments** — the "stress rate by segment" bar chart shows which segments carry most risk; retention focus should go there.
+- **Regions** — geographic hotspots appear in the "stress rate by region" chart.
+- **Balance** — lower `m1_daily_avg_bal` and a more negative `balance_trend` are consistently associated with stress. This is the strongest signal and is directly actionable.
+- **Activity** — a lower `x_90_d_activity_rate` is typically associated with stress (less engaged customers are more fragile).
+- **Model choice** — the best model by AUC is Gradient Boosting.
+
+### Limitations
+- **Snapshot duplication.** The same customer profile appears across multiple rows (multiple snapshots). Our random split can therefore leak information between train and validation. A **group-aware split** (`GroupKFold` keyed on the profile columns or on a customer identifier) would give a stricter, more honest estimate. This is a good "next step" talking point even though we kept the analysis simple.
+- **No temporal split.** Because snapshots are anonymised, we split randomly. A time-based split (train on older months, validate on the most recent month) would better mirror real deployment.
+- **Threshold chosen on holdout.** Slightly optimistic; ideally tune with nested CV or a dedicated calibration set.
+- **No probability calibration.** Probabilities from tree models are not calibrated; if the business needs reliable probabilities (not just rankings), apply Platt scaling or isotonic regression.
+
+### Business recommendations
+1. **Deploy the model as a monthly scoring job.** Score the full customer base, and route the top-decile scored customers to the retention team.
+2. **Prioritise by segment and region.** Use the EDA charts to build a simple 2×2 of "high stress × high value" — intervene first on high-value customers in high-stress segments.
+3. **Nudge on balance trend.** Customers whose `balance_trend` is trending negative are prime candidates for a top-up nudge or a soft-limit reminder — cheap, personalised, and low-risk.
+4. **Monitor the model.** Track recall and calibration over the next 3–6 months, and re-train when the stress rate drifts materially.
